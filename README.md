@@ -14,7 +14,7 @@
 <p align="center">
   <a href="https://github.com/AsakiTora/AgentWorkbench-release/releases/latest"><img alt="Latest Release" src="https://img.shields.io/github/v/release/AsakiTora/AgentWorkbench-release?style=flat-square&color=2563EB&label=download" /></a>
   <img alt="Platform: Windows x64" src="https://img.shields.io/badge/platform-Windows%2010%2F11%20(x64)-3355D1?style=flat-square" />
-  <img alt="Desktop: Avalonia .NET 10" src="https://img.shields.io/badge/desktop-Avalonia%20(.NET%2010)-512BD4?style=flat-square" />
+  <img alt="Desktop: Tauri 2" src="https://img.shields.io/badge/desktop-Tauri%202%20%2B%20React-24C8DB?style=flat-square" />
   <img alt="Core: Rust" src="https://img.shields.io/badge/core-Rust%202024-DEA584?style=flat-square" />
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-A6F0C9?style=flat-square" /></a>
 </p>
@@ -35,7 +35,7 @@
 
 1. Mở trang **[Releases mới nhất](https://github.com/AsakiTora/AgentWorkbench-release/releases/latest)**.
 2. Tải file cài đặt `AgentWorkbench-Setup-<phiên-bản>-win-x64.exe`.
-3. Chạy file cài đặt và làm theo hướng dẫn — bộ cài đã đóng gói tự chứa (**self-contained**), **không cần cài thêm .NET Runtime hay Rust**.
+3. Chạy file cài đặt và làm theo hướng dẫn — bộ cài đã đóng gói tự chứa (**self-contained**), **không cần cài Rust hay Node.js**. Riêng công cụ Unity cần [.NET 10 Runtime](https://dotnet.microsoft.com/download/dotnet/10.0).
 
 ### Cập nhật tự động
 
@@ -52,6 +52,7 @@ Agent Workbench tự kiểm tra bản phát hành mới từ [trang Releases](ht
 - **Tự điều phối model theo loại việc:** tự chọn `agent:model` theo bảng ưu tiên trong `library/routing.json` và tự chuyển sang model kế tiếp khi hết hạn mức hoặc CLI chưa kết nối.
 - **Task nền & review chéo:** tiếp tục chạy ngay cả khi đóng cửa sổ, hỗ trợ gắn thêm agent review độc lập.
 - **Thư viện dùng chung cho nhiều project:** đồng bộ `rules/` vào `CLAUDE.md`, `AGENTS.md`, `GEMINI.md` và chọn `skills/`, `workflows/`, `harness/` trực tiếp trước khi gửi.
+- **Công cụ cho dev Unity:** không gian Unity riêng khi mở project Unity, có trình biên dịch Roslyn chạy offline để kiểm tra lỗi compile mà không cần mở Unity Editor.
 - **Theo dõi mức tiêu thụ & cập nhật CLI:** thống kê token vào/ra/cache và chi phí theo ngày, 7 ngày, 30 ngày, theo agent/model/project; kiểm tra và cập nhật phiên bản các CLI ngay trong ứng dụng.
 
 ## Ứng dụng desktop
