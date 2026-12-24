@@ -45,48 +45,98 @@ Bản Tauri (từ 2.0) chưa tự cập nhật chính ứng dụng: tải bộ c
 
 - **Hệ điều hành:** Windows 10 / Windows 11 (64-bit)
 - **CLI agent:** cài ít nhất một trong các CLI hỗ trợ (**Codex**, **Claude Code**, **OpenCode**, **Antigravity**, **Gemini CLI**).
-- **CodeGraph (tùy chọn):** cần cho đồ thị hàm gọi nhau; cài ngay trong ứng dụng (dùng npm).
+- **CodeGraph (tùy chọn):** cho đồ thị hàm gọi nhau; cài ngay trong ứng dụng (cần npm).
 
 ## Tính năng nổi bật
 
-- **Một màn hình cho mọi tác vụ:** gộp chat, task nền và phiên CLI chạy ngoài Workbench của cùng project; chạy song song nhiều tác vụ.
-- **Tự điều phối model theo loại việc:** tự chọn `agent:model` theo bảng ưu tiên trong `library/routing.json` và tự chuyển sang model kế tiếp khi hết hạn mức hoặc CLI chưa kết nối.
-- **Task nền & review chéo:** tiếp tục chạy ngay cả khi đóng cửa sổ, hỗ trợ gắn thêm agent review độc lập.
-- **Thư viện dùng chung cho nhiều project:** đồng bộ `rules/` vào `CLAUDE.md`, `AGENTS.md`, `GEMINI.md` và chọn `skills/`, `workflows/`, `harness/` trực tiếp trước khi gửi.
-- **Công cụ cho dev Unity:** không gian Unity riêng khi mở project Unity, có trình biên dịch Roslyn chạy offline để kiểm tra lỗi compile mà không cần mở Unity Editor.
-- **Tự sửa lỗi compile Unity:** đọc lỗi CS, giao agent sửa, Recompile rồi kiểm tra lại.
-- **Thành phố code & phụ thuộc Unity:** xem project dạng 3D, tra file/hàm liên quan và asset Unity nào tham chiếu asset nào.
-- **Vòng lặp harness:** lập kế hoạch → triển khai → review → test, có bảng Pipeline để theo dõi tác vụ cần xem lại.
-- **Đính kèm & xem ảnh:** gửi ảnh, tệp, thư mục kèm prompt; vẽ và ghi chú lên ảnh trước khi gửi.
-- **Theo dõi mức tiêu thụ & cập nhật CLI:** thống kê token vào/ra/cache và chi phí theo ngày, 7 ngày, 30 ngày, theo agent/model/project; kiểm tra và cập nhật phiên bản các CLI ngay trong ứng dụng.
+- **Một màn hình cho mọi tác vụ:** hội thoại, tác vụ nền và phiên CLI mở ngoài Workbench của cùng project; chạy song song nhiều tác vụ.
+- **Tự điều phối model theo loại việc:** chọn `agent:model` theo thứ tự ưu tiên trong `library/routing.json`, tự chuyển sang model kế tiếp khi hết hạn mức hoặc CLI chưa kết nối.
+- **Vòng lặp harness:** lập kế hoạch → triển khai → review → test, có thể thêm agent review chéo.
+- **Kiểm soát thay đổi:** xem diff, góp ý từng dòng, hoàn tác từng tệp đã sửa trong một lượt, chạy song song trong Git worktree riêng.
+- **Thư viện dùng chung:** quy tắc, skill và MCP server cho nhiều project.
+- **Công cụ Unity:** kiểm tra compile, chạy test, tự sửa lỗi, tra tham chiếu asset, xem báo cáo build.
+- **Theo dõi hạn mức và chi phí:** hạn mức 5 giờ/tuần của CLI, token, cache và chi phí theo agent, model, project.
 
-## Ứng dụng desktop
+## Màn hình làm việc
 
-### Màn hình chính
+### Thanh trên
+Chọn project, chuyển nhanh project/worktree/tác vụ (`Ctrl+K`, có thể dán đường dẫn), đổi chế độ xem, xem hạn mức CLI, so sánh hai tác vụ cạnh nhau, bật khung Unity, mở Inspector, đổi giao diện sáng/tối, đặt lại bố cục và mở Cài đặt. Các khung có thể tách nổi, gắn lại, thu nhỏ hoặc phóng to.
 
-- **Thanh trên:** chọn project (danh sách project gần đây hoặc **Mở…**), trạng thái CLI, token và chi phí trong ngày, thông báo bản cập nhật, nút **Cài đặt**.
-- **Cột Tác vụ:** gộp chat, task nền và phiên CLI mở ngoài Workbench của project. Chấm màu cho biết trạng thái. Lọc **Đang chạy** để chỉ xem việc đang làm. Nhiều tác vụ có thể chạy cùng lúc.
-- **Giữa:** nội dung của tác vụ đang chọn. Ô nhập ở dưới có **Chat** hoặc **Task nền** (chạy tiếp khi đóng cửa sổ, có thể thêm agent review), chọn agent (**Tự điều phối** hoặc một CLI cụ thể), model, effort, **Skill** và **Cho phép sửa file** khi tự điều phối. Nhấn `Ctrl+Enter` để gửi.
-- **Chi tiết** (bật/tắt được): trạng thái, token vào/ra/cache, chi phí CLI báo, từng bước, diễn biến điều phối (kèm lý do chọn model) và phân bổ ngữ cảnh.
+### Tác vụ và hội thoại
+- Danh sách tác vụ kèm trạng thái, lọc theo tên, nhánh hoặc CLI; tạo và gỡ Git worktree.
+- Gửi lại, chạy lại với model khác, chép mã, đánh giá câu trả lời.
+- **Rút bài học:** biến một phản hồi thành quy tắc dùng chung sau khi bạn duyệt.
 
-### Cài đặt
+### Ô lệnh
+| Tùy chọn | Ý nghĩa |
+| --- | --- |
+| Chế độ | **Hỏi** (chỉ đọc), **Plan** (lập kế hoạch rồi chờ duyệt, hỗ trợ Auto, Claude, Codex) hoặc **Edit** (cho phép sửa tệp). |
+| Agent, model, effort | **Tự điều phối (Auto)** hoặc một CLI cụ thể. |
+| Tiết kiệm quota | **Eco**, **Balanced** hoặc **Max**. |
+| Đính kèm | Ảnh, tệp, thư mục; gõ `@` để gắn file hoặc scene Unity. Ảnh có thể vẽ, đóng khung, ghi chữ trước khi gửi. |
+| Lệnh `/` | Chọn skill, hoặc `/plan`, `/review`, `/diff`, `/compact`, `/clear`, `/fix`, `/worker`. |
+
+Nhấn `Ctrl+Enter` để gửi; có nút dừng tác vụ đang chạy và tùy chọn nối tiếp phiên trước.
+
+### Inspector
+- **Diff:** tệp đã sửa, góp ý theo dòng, hoàn tác.
+- **Timeline:** diễn biến từng bước, lọc trao đổi giữa agent và lỗi.
+- **Context:** mức sử dụng ngữ cảnh do CLI báo.
+
+### Pipeline
+Ba cột **Đang thực thi**, **Chờ duyệt & Review** (chờ xác nhận, thất bại hoặc chưa đạt kiểm tra) và **Hoàn tất**.
+
+### Mini HUD
+Cửa sổ nhỏ hiển thị vòng hạn mức từng CLI, tốc độ tiêu thụ và các tác vụ đang chạy hoặc chờ duyệt.
+
+## Công cụ Unity
+
+Khung Unity dành cho project Unity. Phần cần Editor đang chạy dùng Unity CLI để kết nối.
+
+- **Compile:** trạng thái Console trực tiếp, mở `Editor.log`, quét C# offline bằng Roslyn (lỗi và cảnh báo hiệu năng), có thể giới hạn theo thư mục trong `Assets/`.
+- **Tự sửa lỗi biên dịch:** giao agent sửa, Recompile rồi kiểm tra lại.
+- **Test:** chạy EditMode/PlayMode, đọc kết quả, gửi lỗi cho agent.
+- **Ảnh:** so sánh ảnh trước/sau trong `Captures/`.
+- **Tham chiếu & GUID:** tìm nơi dùng một asset, phát hiện GUID hỏng, lập chỉ mục MonoBehaviour/ScriptableObject.
+- **Dự án:** phân tích asmdef, nhờ agent review thay đổi trong `ProjectSettings/` và `Packages/`.
+- **Build:** build ở chế độ batch và đọc báo cáo dung lượng.
+
+## Thành phố code
+
+Xem project dạng 3D: khu code (càng cao càng nhiều class và hàm) và khu phụ thuộc Unity (càng cao càng nhiều nơi dùng). Tìm file, asset, class hoặc hàm; xem file nào dùng file nào; lọc asset không ai tham chiếu. Asset nạp bằng tên (`Resources.Load`, Addressables) cũng hiện là không ai tham chiếu, nên đừng xóa chỉ dựa vào bộ lọc.
+
+Đồ thị hàm gọi nhau cần **CodeGraph**, chạy trên máy bạn, cài và lập chỉ mục ngay trong ứng dụng. Claude, Codex và OpenCode cũng tra cứu được chỉ mục này.
+
+## Thư viện dùng chung
 
 | Mục | Nội dung |
 | --- | --- |
-| Chung | Thư mục dữ liệu, thư mục log, thư viện dùng chung. |
-| Kết nối CLI | Bật/tắt từng CLI, chọn file chạy hoặc tự nhận diện. |
-| MCP & Plugin | Quản lý MCP server và plugin của các CLI. |
-| Môi trường & Python | Cấu hình Python và thư mục script dùng chung. |
-| Cập nhật | Kiểm tra & cập nhật các CLI ngay trong ứng dụng. |
-| Điều phối model | Thứ tự model cho từng loại việc, kèm điểm mạnh/yếu (`library/routing.json`). |
-| Thư viện dùng chung | Quy tắc, skill, workflow, harness; đồng bộ quy tắc vào project. |
-| Mức tiêu thụ | Theo ngày, 7 hoặc 30 ngày: theo agent và model, theo project, các bước gần đây. |
-| Công cụ CLI | Chạy công cụ dòng lệnh khác (ví dụ Unity CLI) trong project. |
-| Góp ý & Phản hồi | Gửi báo lỗi, đề xuất tính năng hoặc đánh giá trải nghiệm trực tiếp cho đội phát triển. |
+| Điều phối Model | Thứ tự model cho từng vai trò, điểm mạnh/yếu, đề xuất theo lịch sử hoặc phân phối lại bằng AI, sao lưu và khôi phục. |
+| Quy tắc dùng chung | Đồng bộ vào `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`. |
+| Thư viện Skill | Skill dùng chung, chọn bằng `/` trong khung chat. |
+| Đồng bộ MCP | Đồng bộ MCP server dùng chung vào project. |
+| Bản đồ code | Cài CodeGraph, lập chỉ mục, mở thành phố code. |
+
+## Phân tích sử dụng
+
+Token, tỷ lệ cache hit, số lượt chạy, chi phí quy đổi theo giá API so với phí thuê bao; xem theo ngày, 7, 30, 90 hoặc 365 ngày, lọc theo CLI. Có bảng kết quả theo vai trò và model, xuất lịch sử và xóa nhật ký cũ.
+
+## Cài đặt
+
+| Mục | Nội dung |
+| --- | --- |
+| Cài đặt chung | Thư mục dữ liệu, log, thư viện; giao diện; ngưỡng Auto-Compact; tự kiểm tra compile Unity; tự chọn skill; dùng plugin CLI; kiểm tra chéo; ngân sách token theo CLI. |
+| Kết nối CLI | Bật/tắt từng CLI, tự nhận diện hoặc chọn tệp chạy, xem plugin/MCP của CLI. |
+| Cập nhật CLI & Model | So phiên bản đang cài với bản mới nhất và cập nhật CLI. |
+| Phản hồi | Gửi báo lỗi hoặc đề xuất; nội dung được gửi tới máy chủ phản hồi của dự án trên Cloudflare. |
+
+## Dòng lệnh
+
+Bộ cài kèm `agent-workbench.exe` cho terminal: menu chat, `run`, `history`, `stats`, `worktree`, `worker`, `codegraph`, `unity-assets`, `mcp-sync`. Xem đầy đủ bằng `agent-workbench.exe --help`.
 
 ## Góp ý & Báo lỗi
 
-Bạn có thể gửi góp ý hoặc báo lỗi trực tiếp trong ứng dụng tại **Cài đặt → Góp ý & Phản hồi**.
+Gửi trực tiếp trong ứng dụng tại **Cài đặt → Phản hồi**.
 
 ## Giấy phép
 
