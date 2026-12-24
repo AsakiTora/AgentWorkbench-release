@@ -37,14 +37,15 @@
 2. Tải file cài đặt `AgentWorkbench-Setup-<phiên-bản>-win-x64.exe`.
 3. Chạy file cài đặt và làm theo hướng dẫn — bộ cài đã đóng gói tự chứa (**self-contained**), **không cần cài Rust hay Node.js**. Riêng công cụ Unity cần [.NET 10 Runtime](https://dotnet.microsoft.com/download/dotnet/10.0).
 
-### Cập nhật tự động
+### Cập nhật lên bản mới
 
-Agent Workbench tự kiểm tra bản phát hành mới từ [trang Releases](https://github.com/AsakiTora/AgentWorkbench-release/releases) trong mục **Cài đặt → Cập nhật** và cho phép tải, cài đặt trực tiếp trong ứng dụng.
+Bản Tauri (từ 2.0) chưa tự cập nhật chính ứng dụng: tải bộ cài mới nhất ở trang [Releases](https://github.com/AsakiTora/AgentWorkbench-release/releases/latest) rồi chạy. Mục **Cài đặt → Cập nhật CLI & Model** chỉ cập nhật các CLI agent.
 
 ## Yêu cầu hệ thống
 
 - **Hệ điều hành:** Windows 10 / Windows 11 (64-bit)
 - **CLI agent:** cài ít nhất một trong các CLI hỗ trợ (**Codex**, **Claude Code**, **OpenCode**, **Antigravity**, **Gemini CLI**).
+- **CodeGraph (tùy chọn):** cần cho đồ thị hàm gọi nhau; cài ngay trong ứng dụng (dùng npm).
 
 ## Tính năng nổi bật
 
@@ -53,6 +54,10 @@ Agent Workbench tự kiểm tra bản phát hành mới từ [trang Releases](ht
 - **Task nền & review chéo:** tiếp tục chạy ngay cả khi đóng cửa sổ, hỗ trợ gắn thêm agent review độc lập.
 - **Thư viện dùng chung cho nhiều project:** đồng bộ `rules/` vào `CLAUDE.md`, `AGENTS.md`, `GEMINI.md` và chọn `skills/`, `workflows/`, `harness/` trực tiếp trước khi gửi.
 - **Công cụ cho dev Unity:** không gian Unity riêng khi mở project Unity, có trình biên dịch Roslyn chạy offline để kiểm tra lỗi compile mà không cần mở Unity Editor.
+- **Tự sửa lỗi compile Unity:** đọc lỗi CS, giao agent sửa, Recompile rồi kiểm tra lại.
+- **Thành phố code & phụ thuộc Unity:** xem project dạng 3D, tra file/hàm liên quan và asset Unity nào tham chiếu asset nào.
+- **Vòng lặp harness:** lập kế hoạch → triển khai → review → test, có bảng Pipeline để theo dõi tác vụ cần xem lại.
+- **Đính kèm & xem ảnh:** gửi ảnh, tệp, thư mục kèm prompt; vẽ và ghi chú lên ảnh trước khi gửi.
 - **Theo dõi mức tiêu thụ & cập nhật CLI:** thống kê token vào/ra/cache và chi phí theo ngày, 7 ngày, 30 ngày, theo agent/model/project; kiểm tra và cập nhật phiên bản các CLI ngay trong ứng dụng.
 
 ## Ứng dụng desktop
@@ -72,7 +77,7 @@ Agent Workbench tự kiểm tra bản phát hành mới từ [trang Releases](ht
 | Kết nối CLI | Bật/tắt từng CLI, chọn file chạy hoặc tự nhận diện. |
 | MCP & Plugin | Quản lý MCP server và plugin của các CLI. |
 | Môi trường & Python | Cấu hình Python và thư mục script dùng chung. |
-| Cập nhật | Kiểm tra & cập nhật Agent Workbench và các CLI ngay trong ứng dụng. |
+| Cập nhật | Kiểm tra & cập nhật các CLI ngay trong ứng dụng. |
 | Điều phối model | Thứ tự model cho từng loại việc, kèm điểm mạnh/yếu (`library/routing.json`). |
 | Thư viện dùng chung | Quy tắc, skill, workflow, harness; đồng bộ quy tắc vào project. |
 | Mức tiêu thụ | Theo ngày, 7 hoặc 30 ngày: theo agent và model, theo project, các bước gần đây. |
